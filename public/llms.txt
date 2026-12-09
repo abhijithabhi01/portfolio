@@ -1,0 +1,20 @@
+# Abhijith Sreekumar
+
+> Full-Stack Developer and agentic AI engineer based in Bengaluru, Karnataka, India. MCA graduate specialising in the MERN stack, Python, LLM integration and Google Cloud Vertex AI. Currently at Susima Smaart Solutions; previously AI Intern at 10xDS.
+
+## Portfolio
+
+- [Home](https://abhijithsreekumar.vercel.app/): Overview, skills, experience, projects and contact details
+- [About](https://abhijithsreekumar.vercel.app/about): Background, education and how I work
+- [FAQ](https://abhijithsreekumar.vercel.app/faq): Common questions about my work and tech stack
+
+## Profiles
+
+- [GitHub](https://github.com/abhijithabhi01): Source code and projects
+- [LinkedIn](https://www.linkedin.com/in/abhijithsreekumar-dev): Professional profile
+- [dev.to](https://dev.to/abhijith_sreekumar): Articles
+- [Hashnode](https://hashnode.com/@abhijithsreekumar): Articles
+
+## Contact
+
+- [Email](mailto:iamabhijithabhi01@gmail.com)
