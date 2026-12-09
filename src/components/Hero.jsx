@@ -5,6 +5,7 @@ import { useState, useEffect } from 'react'
 // the same resource, which is required for the LCP image to be discoverable
 // in the initial document instead of only after React renders.
 const dphome480 = '/dp_home_480.webp'
+const dphome640 = '/dp_home_640.webp'
 const dphome800 = '/dp_home_800.webp'
 const dphome1200 = '/dp_home_1200.webp'
 const dphomeFallback = '/dp_home_fallback.jpeg'
@@ -43,7 +44,7 @@ export default function Hero() {
     >
       {/* Animated geometric background */}
       <div
-        className="absolute inset-0 opacity-20"
+        className="absolute inset-0 opacity-20 hero-grid"
         style={{
           backgroundImage: `
             repeating-linear-gradient(45deg, transparent, transparent 50px, rgba(232,255,71,0.02) 50px, rgba(232,255,71,0.02) 51px),
@@ -73,10 +74,7 @@ export default function Hero() {
             style={{
             fontFamily: "'Syne', sans-serif",
             fontSize: 'clamp(2.5rem, 6vw, 5rem)',
-            fontWeight: 800, lineHeight: 1.1, marginBottom: '1.5rem',
-            opacity: isVisible ? 1 : 0,
-            transform: isVisible ? 'translateY(0)' : 'translateY(30px)',
-            transition: 'all 1s cubic-bezier(0.4, 0, 0.2, 1) 0.2s'
+            fontWeight: 800, lineHeight: 1.1, marginBottom: '1.5rem'
           }}>
             <span style={{
               background: 'linear-gradient(135deg, #ffffff 0%, #d0d0d0 100%)',
@@ -256,16 +254,12 @@ export default function Hero() {
       >
         {/* Gradient glow */}
         <div className="absolute inset-0" style={{
-          background: 'radial-gradient(circle at center, rgba(232,255,71,0.1) 0%, transparent 70%)',
-          filter: 'blur(60px)'
+          background: 'radial-gradient(circle at center, rgba(232,255,71,0.1) 0%, transparent 70%)'
         }} />
 
         {/* Photo Container */}
         <div className="relative z-10" style={{
-          width: '100%', maxWidth: '500px', aspectRatio: '3/4',
-          opacity: isVisible ? 1 : 0,
-          transform: isVisible ? 'scale(1)' : 'scale(0.95)',
-          transition: 'all 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.4s'
+          width: '100%', maxWidth: '500px', aspectRatio: '3/4'
         }}>
           <div className="relative w-full h-full overflow-hidden" style={{
             borderRadius: '30% 70% 70% 30% / 30% 30% 70% 70%',
@@ -277,8 +271,8 @@ export default function Hero() {
             <picture>
               <source
                 type="image/webp"
-                srcSet={`${dphome480} 480w, ${dphome800} 800w, ${dphome1200} 1200w`}
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 500px"
+                srcSet={`${dphome480} 480w, ${dphome640} 640w, ${dphome800} 800w, ${dphome1200} 1200w`}
+                sizes="(max-width: 500px) 100vw, 500px"
               />
               <img
                 src={dphomeFallback}
@@ -304,6 +298,9 @@ export default function Hero() {
           section { grid-template-columns: 1fr !important; display: flex !important; flex-direction: column !important; }
           section > div:first-child { padding: 3rem 2rem !important; }
           section > div:last-child { min-height: 50vh !important; }
+        }
+        @media (max-width: 768px), (prefers-reduced-motion: reduce) {
+          .hero-grid { animation: none !important; }
         }
         @media (max-width: 768px) {
           section > div:first-child { padding: 2rem 1.5rem !important; }
